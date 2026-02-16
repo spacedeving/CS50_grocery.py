@@ -1,0 +1,17 @@
+grocery.py
+
+def grocery():
+    groceries = {}
+    while True:
+        try:
+            user_list = input().lower()
+            if user_list in groceries:
+                groceries[user_list] += 1
+            else:
+                groceries[user_list] = 1
+        except EOFError:
+            print()
+            break
+    for groc in sorted(groceries):
+        print(groceries[groc], groc.upper())
+grocery()
